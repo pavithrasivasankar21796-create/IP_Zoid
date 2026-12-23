@@ -1,0 +1,31 @@
+---
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import CheckList from "./CheckList.astro";
+import type { ServiceBlock } from "../data/content";
+interface Props { block: ServiceBlock; index: number }
+const { block, index } = Astro.props;
+const flip = index % 2 === 1;
+---
+<section id={block.id} class:list={["py-20 lg:py-28", flip && "bg-parchment"]}>
+  <div class="container-x grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+    <div class:list={["reveal", flip && "lg:order-2"]}>
+      <p class="mono-label flex items-center gap-3 text-muted"><span class="font-semibold text-amber">{String(index + 1).padStart(2, "0")}</span>/ {block.label}</p>
+      <h2 class="display-md mt-5">{block.heading}</h2>
+      {block.paras.map((p) => <p class="mt-5 text-[1.07rem]">{p}</p>)}
+      <div class="img-frame mt-9 aspect-[16/10]"><Photo img={block.img} alt={block.alt} sizes="(min-width:1024px) 45vw, 100vw" /></div>
+    </div>
+    <div class:list={["reveal lg:sticky lg:top-44", flip && "lg:order-1"]} data-delay="2">
+      <div class="card spotlight p-8 lg:p-10">
+        <div class="relative z-10">
+          <div class="flex items-center gap-4">
+            <span class="icon-chip size-14"><Icon name={block.icon} /></span>
+            <p class="mono-label font-semibold text-amber">Our Services Include</p>
+          </div>
+          <CheckList items={block.items} class="mt-8 text-[1rem]" />
+          {block.note && <p class="note mt-8"><Icon name="info" />{block.note}</p>}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

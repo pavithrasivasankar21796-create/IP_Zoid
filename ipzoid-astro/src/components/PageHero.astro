@@ -1,0 +1,37 @@
+---
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import type { ImgKey } from "../lib/images";
+
+interface Props {
+  crumb: string; title: string; tagline: string; paras?: readonly string[];
+  /** Photo shown in the framed panel beside the heading. */
+  img: ImgKey; imgAlt: string;
+}
+const { crumb, title, tagline, paras = [], img, imgAlt } = Astro.props;
+---
+<section class="on-dark grain relative isolate overflow-hidden bg-navy pb-14 pt-28 sm:pt-32 lg:pb-20 lg:pt-32">
+  <div class="grid-lines absolute inset-0 -z-10"></div>
+  <div class="glow-orb -right-40 -top-40 -z-10 size-[560px] bg-saffron/20"></div>
+  <div class="glow-orb -bottom-40 -left-40 -z-10 size-[460px] bg-navy-3"></div>
+
+  <div class="container-x grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-stretch lg:gap-14">
+    <div>
+      <nav aria-label="Breadcrumb" class="hero-in mono-label flex items-center gap-2 text-white/50">
+        <a href="/" class="hover:text-white">Home</a><Icon name="chevron_right" class="text-base" /><span class="text-white/80">{crumb}</span>
+      </nav>
+      <h1 class="hero-in hero-in-1 display-lg mt-6 text-white" set:html={title} />
+      <p class="hero-in hero-in-2 mt-6 font-display text-[clamp(1.15rem,2vw,1.5rem)] italic leading-snug text-saffron">{tagline}</p>
+      {paras.map((p) => <p class="hero-in hero-in-3 mt-4 max-w-2xl text-[1.05rem] text-white/70">{p}</p>)}
+      {Astro.slots.has("actions") && <div class="hero-in hero-in-4 mt-9 flex flex-wrap gap-3"><slot name="actions" /></div>}
+    </div>
+
+    <div class="hero-in hero-in-2 relative lg:min-h-[400px]">
+      <div class="absolute inset-[10%] rounded-full bg-saffron/20 blur-3xl"></div>
+      <div class="ring-gradient img-frame relative aspect-[4/3] !rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(0,0,0,.7)] lg:absolute lg:inset-0 lg:aspect-auto">
+        <Photo img={img} alt={imgAlt} eager w={1000} sizes="(min-width:1024px) 38vw, 100vw" class="absolute inset-0" />
+        <div class="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent"></div>
+      </div>
+    </div>
+  </div>
+</section>

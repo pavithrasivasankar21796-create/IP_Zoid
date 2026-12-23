@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import SectionHead from "../components/SectionHead.astro";
+import CheckList from "../components/CheckList.astro";
+import Steps from "../components/Steps.astro";
+import CTA from "../components/CTA.astro";
+import { legal } from "../data/content";
+---
+<BaseLayout title={legal.isoSeo.title} description={legal.isoSeo.description}>
+  <PageHero crumb={legal.isoHero.crumb} title={legal.isoHero.title} tagline={legal.isoHero.tagline} paras={legal.isoHero.paras} img="processPlanning" imgAlt="Team mapping a business process on a whiteboard">
+    <Fragment slot="actions">
+      <a href={legal.cta.secondary.href} class="btn btn-primary">{legal.cta.secondary.label} <Icon name="arrow_outward" /></a>
+      <a href="#iso-process" class="btn btn-glass">{legal.process.heading}</a>
+    </Fragment>
+  </PageHero>
+
+  <!-- ISO -->
+  <section id="iso" class="py-24 lg:py-32">
+    <div class="container-x">
+      <SectionHead eyebrow="ISO and Regulatory Compliance" title={legal.iso.heading} center />
+      <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {legal.iso.standards.map((s, i) => (
+          <article class="reveal group card spotlight p-8" data-delay={String((i % 3) + 1)}>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between">
+                <span class="icon-chip"><Icon name={s.icon} /></span>
+                <span class="rounded-full bg-navy px-3 py-1.5 font-mono text-[0.72rem] font-semibold text-saffron">{s.code}</span>
+              </div>
+              <h3 class="mt-7 text-[1.35rem]">{s.name}</h3>
+              <CheckList items={s.items} class="mt-6 text-[0.95rem]" />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ISO process -->
+  <section id="iso-process" class="on-dark grain relative isolate overflow-hidden bg-navy py-24 lg:py-32">
+    <div class="glow-orb left-1/3 -top-40 -z-10 size-[520px] bg-saffron/10"></div>
+    <div class="container-x">
+      <SectionHead eyebrow="ISO and Regulatory Compliance" title={legal.process.heading} center dark />
+      <div class="mt-16"><Steps steps={legal.process.steps.map((text) => ({ text }))} dark /></div>
+      <p class="reveal note mx-auto mt-14 max-w-3xl"><Icon name="info" />{legal.process.note}</p>
+    </div>
+  </section>
+
+  <CTA heading={legal.cta.heading} text={legal.cta.text} primary={legal.cta.secondary} secondary={{ label: "Corporate Legal Services", href: "/corporate-legal" }} img="towers" />
+</BaseLayout>

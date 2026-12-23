@@ -1,0 +1,15 @@
+---
+import { srcset, unsplash, type ImgKey } from "../lib/images";
+interface Props { img: ImgKey; alt: string; class?: string; sizes?: string; eager?: boolean; w?: number }
+const { img, alt, class: cls = "", sizes = "(min-width: 1024px) 50vw, 100vw", eager = false, w = 1200 } = Astro.props;
+---
+<img
+  src={unsplash(img, w)}
+  srcset={srcset(img)}
+  sizes={sizes}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  fetchpriority={eager ? "high" : "auto"}
+  decoding="async"
+  class={cls}
+/>

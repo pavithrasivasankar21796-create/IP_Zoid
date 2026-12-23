@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Photo from "../components/Photo.astro";
+import Icon from "../components/Icon.astro";
+import ContactForm from "../components/react/ContactForm";
+import { contact } from "../data/content";
+import { SITE, whatsappHref } from "../config/site";
+
+const external = !!SITE.whatsappNumber;
+const rows = [
+  { icon: "mail", label: "Email", value: SITE.email },
+  { icon: "chat", label: "WhatsApp", value: SITE.whatsappDisplay, href: whatsappHref },
+  { icon: "location_on", label: "Location", value: SITE.location },
+  { icon: "public", label: "Service Reach", value: SITE.serviceReach },
+];
+---
+<BaseLayout title={contact.seo.title} description={contact.seo.description}>
+  <PageHero crumb={contact.hero.crumb} title={contact.hero.title} tagline={contact.hero.tagline} paras={contact.hero.paras} img="handshake" imgAlt="Business partners shaking hands">
+    <Fragment slot="actions">
+      <a href="#enquiry" class="btn btn-primary">Send Us Your Enquiry <Icon name="arrow_downward" /></a>
+      <a href={whatsappHref} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined} class="btn btn-glass">Chat with Us on WhatsApp</a>
+    </Fragment>
+  </PageHero>
+
+  <section id="enquiry" class="bg-parchment py-20 lg:py-28">
+    <div class="container-x grid items-start gap-6 lg:grid-cols-[1.4fr_0.9fr]">
+      <div class="reveal card relative p-7 sm:p-10 lg:p-12">
+        <span class="eyebrow">Contact Form</span>
+        <h2 class="display-md mt-5">Send Us Your Enquiry</h2>
+        <div class="relative mt-10">
+          <ContactForm
+            client:visible
+            endpoint={SITE.formEndpoint}
+            serviceOptions={contact.serviceOptions}
+            industryOptions={contact.industryOptions}
+            confirmation={contact.confirmation}
+          />
+        </div>
+      </div>
+
+      <div class="grid gap-6">
+        <div class="reveal on-dark grain relative overflow-hidden rounded-3xl bg-navy p-8 sm:p-10" data-delay="1">
+          <div class="glow-orb -right-20 -top-20 size-64 bg-saffron/20"></div>
+          <div class="relative">
+            <span class="eyebrow">Direct Contact</span>
+            <h3 class="mt-4 text-3xl text-white">Connect with IPZOID</h3>
+            <ul class="mt-8 grid">
+              {rows.map((r) => (
+                <li class="flex items-center gap-4 border-b border-white/10 py-4 last:border-0">
+                  <span class="icon-chip"><Icon name={r.icon} /></span>
+                  <div>
+                    <p class="mono-label text-white/45">{r.label}</p>
+                    {r.href ? <a href={r.href} class="font-semibold text-white hover:text-saffron">{r.value}</a> : <p class="font-semibold text-white">{r.value}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div id="whatsapp" class="reveal rounded-3xl border border-[#25d366]/25 bg-white p-8 sm:p-10" data-delay="2">
+          <span class="grid size-14 place-items-center rounded-2xl bg-[#25d366]">
+            <svg viewBox="0 0 24 24" class="size-8 fill-white" aria-hidden="true"><path d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0zm5.422 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+          </span>
+          <h3 class="mt-6 text-2xl">Prefer a Direct Conversation?</h3>
+          <p class="mt-3">Connect with us through WhatsApp to discuss your initial enquiry.</p>
+          <a href={whatsappHref} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined} class="btn btn-wa mt-6">Chat with Us on WhatsApp</a>
+        </div>
+
+        <div class="reveal img-frame aspect-[16/10]" data-delay="3"><Photo img="consultant" alt="IPZOID consultant" sizes="(min-width:1024px) 35vw, 100vw" w={900} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden py-24 text-center lg:py-32">
+    <div class="container-x reveal">
+      <img src="/logo.svg" alt="IPZOID – Redefining Legal Care" width="200" height="104" class="mx-auto h-24 w-auto" loading="lazy" />
+      <h2 class="display-md mt-8">IPZOID – <span class="accent-italic">Redefining Legal Care</span></h2>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        {[["balance", "Legal Clarity"], ["verified", "Intellectual Property"], ["trending_up", "Business Confidence"]].map(([icon, label]) => (
+          <span class="mono-label inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-navy"><Icon name={icon} class="text-amber" />{label}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,112 @@
+---
+import { ClientRouter } from "astro:transitions";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppFloat from "../components/WhatsAppFloat.astro";
+import "../styles/global.css";
+
+interface Props { title: string; description: string; jsonLd?: object }
+const { title, description, jsonLd } = Astro.props;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#141E30" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="IPZOID" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0,0&display=block" />
+    <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <ClientRouter />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-navy focus:px-5 focus:py-3 focus:text-white">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <WhatsAppFloat />
+
+    <script>
+      let controller: AbortController | null = null;
+
+      function init() {
+        controller?.abort();
+        controller = new AbortController();
+        const { signal } = controller;
+
+        // Header elevation on scroll
+        const header = document.getElementById("site-header");
+        const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 12);
+        window.addEventListener("scroll", onScroll, { passive: true, signal });
+        onScroll();
+
+        // Mobile menu
+        const toggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("mobile-menu");
+        toggle?.addEventListener("click", () => {
+          const open = menu?.classList.toggle("hidden") === false;
+          toggle.setAttribute("aria-expanded", String(open));
+          const icon = toggle.querySelector(".ms");
+          if (icon) icon.textContent = open ? "close" : "menu";
+        }, { signal });
+
+        // Services dropdown (click / keyboard)
+        document.querySelectorAll<HTMLElement>(".dd").forEach((dd) => {
+          const btn = dd.querySelector("button");
+          btn?.addEventListener("click", () => {
+            const open = dd.classList.toggle("open");
+            btn.setAttribute("aria-expanded", String(open));
+          }, { signal });
+          document.addEventListener("click", (e) => {
+            if (!dd.contains(e.target as Node)) { dd.classList.remove("open"); btn?.setAttribute("aria-expanded", "false"); }
+          }, { signal });
+          dd.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") { dd.classList.remove("open"); btn?.setAttribute("aria-expanded", "false"); btn?.focus(); }
+          }, { signal });
+        });
+
+        // Reveal on scroll
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        document.querySelectorAll(".reveal:not(.is-in)").forEach((el) => io.observe(el));
+        signal.addEventListener("abort", () => io.disconnect());
+
+        // Spotlight cards follow the pointer
+        document.querySelectorAll<HTMLElement>(".spotlight").forEach((el) => {
+          el.addEventListener("pointermove", (e) => {
+            const r = el.getBoundingClientRect();
+            el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+            el.style.setProperty("--my", `${e.clientY - r.top}px`);
+          }, { signal });
+        });
+
+        // Sub-navigation active state
+        const subLinks = document.querySelectorAll<HTMLAnchorElement>("[data-subnav] a[href^='#']");
+        if (subLinks.length) {
+          const so = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              if (!en.isIntersecting) return;
+              subLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === `#${en.target.id}`));
+            });
+          }, { rootMargin: "-45% 0px -50% 0px" });
+          subLinks.forEach((l) => { const t = document.querySelector(l.getAttribute("href")!); if (t) so.observe(t); });
+          signal.addEventListener("abort", () => so.disconnect());
+        }
+      }
+
+      document.addEventListener("astro:page-load", init);
+    </script>
+  </body>
+</html>

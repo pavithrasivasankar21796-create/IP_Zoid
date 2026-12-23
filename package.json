@@ -1,0 +1,11 @@
+{
+  "name": "ipzoid",
+  "private": true,
+  "description": "Shortcuts so npm commands work from this folder. The website itself is in ./ipzoid-astro",
+  "scripts": {
+    "dev": "npm --prefix ipzoid-astro run dev",
+    "build": "npm --prefix ipzoid-astro run build",
+    "preview": "npm --prefix ipzoid-astro run preview",
+    "setup": "npm --prefix ipzoid-astro install"
+  }
+}

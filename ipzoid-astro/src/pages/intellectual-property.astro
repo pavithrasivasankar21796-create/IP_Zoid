@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SubNav from "../components/SubNav.astro";
+import ServiceDetail from "../components/ServiceDetail.astro";
+import Icon from "../components/Icon.astro";
+import CTA from "../components/CTA.astro";
+import { ipr } from "../data/content";
+---
+<BaseLayout title={ipr.seo.title} description={ipr.seo.description}>
+  <PageHero crumb={ipr.hero.crumb} title={ipr.hero.title} tagline={ipr.hero.tagline} paras={ipr.hero.paras} img="ideation" imgAlt="Ideas being sketched on a whiteboard">
+    <Fragment slot="actions">
+      <a href={ipr.cta.primary.href} class="btn btn-primary">{ipr.cta.primary.label} <Icon name="arrow_outward" /></a>
+      <a href="#trademark" class="btn btn-glass">Trademark Services</a>
+    </Fragment>
+  </PageHero>
+  <SubNav label="IPR services" links={ipr.blocks.map((b) => ({ id: b.id, label: b.label, icon: b.icon }))} />
+  {ipr.blocks.map((b, i) => <ServiceDetail block={b} index={i} />)}
+  <CTA heading={ipr.cta.heading} text={ipr.cta.text} primary={ipr.cta.primary} secondary={ipr.cta.secondary} img="analytics" />
+</BaseLayout>

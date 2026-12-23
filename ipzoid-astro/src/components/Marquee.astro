@@ -1,0 +1,16 @@
+---
+interface Props { items: readonly string[] }
+const { items } = Astro.props;
+const loop = [...items, ...items];
+---
+<div class="marquee relative overflow-hidden border-y border-white/10 bg-ink py-6" aria-label="Service areas">
+  <div class="marquee-mask">
+  <div class="animate-marquee flex w-max items-center gap-10">
+    {loop.map((t, i) => (
+      <span class="flex items-center gap-10 font-display text-2xl italic text-white/80 sm:text-3xl" aria-hidden={i >= items.length ? "true" : undefined}>
+        {t}<span class="text-saffron not-italic">✦</span>
+      </span>
+    ))}
+  </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+---
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import type { ImgKey } from "../lib/images";
+interface Link { label: string; href: string }
+interface Props { heading: string; text: string; primary: Link; secondary?: Link; img: ImgKey }
+const { heading, text, primary, secondary, img } = Astro.props;
+---
+<section class="py-16 lg:py-24">
+  <div class="container-x">
+    <div class="reveal on-dark ring-gradient grain relative isolate overflow-hidden rounded-[2rem] bg-navy px-7 py-14 sm:px-12 lg:px-16 lg:py-20">
+      <div class="absolute inset-0 -z-10">
+        <Photo img={img} alt="" w={1600} sizes="100vw" class="size-full object-cover opacity-20 mix-blend-luminosity" />
+      </div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-navy/40"></div>
+      <div class="glow-orb -right-24 -top-24 -z-10 size-[380px] bg-saffron/25"></div>
+      <div class="grid items-end gap-10 lg:grid-cols-[1.5fr_1fr]">
+        <div>
+          <span class="eyebrow">IPZOID</span>
+          <h2 class="display-md mt-5 text-white">{heading}</h2>
+          <p class="mt-5 max-w-2xl text-lg text-white/70">{text}</p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
+          <a href={primary.href} class="btn btn-primary lg:min-w-[280px]">{primary.label} <Icon name="arrow_outward" /></a>
+          {secondary && <a href={secondary.href} class="btn btn-glass lg:min-w-[280px]">{secondary.label}</a>}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

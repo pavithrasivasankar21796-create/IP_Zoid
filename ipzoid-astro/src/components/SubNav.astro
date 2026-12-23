@@ -1,0 +1,12 @@
+---
+import Icon from "./Icon.astro";
+interface Props { links: readonly { id: string; label: string; icon: string }[]; label: string }
+const { links, label } = Astro.props;
+---
+<nav data-subnav aria-label={label} class="sticky top-[84px] z-30 border-b border-line bg-white/85 backdrop-blur-xl sm:top-[92px]">
+  <div class="container-x">
+    <ul class="no-scrollbar flex gap-2 overflow-x-auto py-3">
+      {links.map((l) => <li><a href={`#${l.id}`} class="subnav-link"><Icon name={l.icon} />{l.label}</a></li>)}
+    </ul>
+  </div>
+</nav>

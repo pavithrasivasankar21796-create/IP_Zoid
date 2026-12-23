@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Photo from "../components/Photo.astro";
+import Icon from "../components/Icon.astro";
+import SectionHead from "../components/SectionHead.astro";
+import CheckList from "../components/CheckList.astro";
+import Steps from "../components/Steps.astro";
+import CTA from "../components/CTA.astro";
+import { dp } from "../data/content";
+---
+<BaseLayout title={dp.seo.title} description={dp.seo.description}>
+  <PageHero crumb={dp.hero.crumb} title={dp.hero.title} tagline={dp.hero.tagline} paras={dp.hero.paras} img="lockKeys" imgAlt="Padlock on a laptop keyboard representing data protection">
+    <Fragment slot="actions">
+      <a href={dp.cta.primary.href} class="btn btn-primary">{dp.cta.primary.label} <Icon name="arrow_outward" /></a>
+      <a href="#frameworks" class="btn btn-glass">{dp.services.eyebrow}</a>
+    </Fragment>
+  </PageHero>
+
+  <!-- Frameworks -->
+  <section id="frameworks" class="py-24 lg:py-32">
+    <div class="container-x">
+      <div class="grid items-end gap-10 lg:grid-cols-2">
+        <SectionHead eyebrow={dp.services.eyebrow} title={dp.services.heading} />
+        <div class="reveal img-frame aspect-[16/9]" data-delay="2"><Photo img="laptopPhone" alt="Professional managing personal data on a laptop and phone" sizes="(min-width:1024px) 45vw, 100vw" /></div>
+      </div>
+      <div class="mt-14 grid gap-5 lg:grid-cols-2">
+        {dp.services.laws.map((law, i) => (
+          <article class="reveal card spotlight p-8 lg:p-10" data-delay={String((i % 2) + 1)}>
+            <div class="relative z-10">
+              <div class="flex items-center gap-4">
+                <span class="icon-chip size-14"><Icon name={law.icon} /></span>
+                <div>
+                  <p class="mono-label text-amber">{law.region}</p>
+                  <h3 class="mt-1 text-[1.7rem]">{law.name}</h3>
+                </div>
+              </div>
+              <p class="mt-6 text-[1.02rem]">{law.text}</p>
+              <p class="mt-6 text-sm font-bold text-navy">Services include:</p>
+              <CheckList items={law.items} class="mt-4 text-[0.97rem]" />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Documentation -->
+  <section id="documentation" class="bg-parchment py-24 lg:py-32">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <div>
+        <SectionHead eyebrow="Data Protection and Privacy" title={dp.docs.heading} intro={dp.docs.intro} />
+        <ul class="mt-10 grid gap-3 sm:grid-cols-2">
+          {dp.docs.items.map((d, i) => (
+            <li class="reveal group flex items-center gap-4 rounded-2xl border border-line bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-saffron/40" data-delay={String((i % 4) + 1)}>
+              <span class="icon-chip size-11 rounded-xl"><Icon name={d.icon} /></span>
+              <span class="font-semibold leading-snug text-navy">{d.title}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="reveal img-frame aspect-[4/5]" data-delay="2"><Photo img="clipboard" alt="Privacy documentation on a clipboard beside a laptop" sizes="(min-width:1024px) 40vw, 100vw" /></div>
+    </div>
+  </section>
+
+  <!-- DPO -->
+  <section id="dpo" class="on-dark grain relative isolate overflow-hidden bg-navy py-24 lg:py-32">
+    <div class="glow-orb -right-40 -top-20 -z-10 size-[480px] bg-saffron/12"></div>
+    <div class="container-x grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+      <div class="reveal img-frame aspect-[4/5]"><Photo img="phoneLock" alt="Smartphone displaying a privacy lock" sizes="(min-width:1024px) 38vw, 100vw" /></div>
+      <div class="reveal" data-delay="2">
+        <span class="eyebrow">{dp.dpo.eyebrow}</span>
+        <h2 class="display-md mt-5 text-white">{dp.dpo.heading}</h2>
+        {dp.dpo.paras.map((p) => <p class="mt-5 text-[1.05rem] text-white/70">{p}</p>)}
+        <CheckList items={dp.dpo.items} cols class="mt-8 text-white/85" />
+        <p class="note mt-10"><Icon name="info" />{dp.dpo.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="py-24 lg:py-32">
+    <div class="container-x">
+      <SectionHead eyebrow="Data Protection and Privacy" title={dp.approach.heading} center />
+      <div class="mt-16"><Steps steps={dp.approach.steps.map((text) => ({ text }))} /></div>
+    </div>
+  </section>
+
+  <CTA heading={dp.cta.heading} text={dp.cta.text} primary={dp.cta.primary} secondary={dp.cta.secondary} img="lockKeys" />
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "./Icon.astro";
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<BaseLayout title={`${title} – IPZOID`} description={`${title} for the IPZOID website.`}>
+  <section class="on-dark grain relative isolate overflow-hidden bg-navy pb-14 pt-28 sm:pt-32 lg:pb-16 lg:pt-32">
+    <div class="grid-lines absolute inset-0 -z-10"></div>
+    <div class="glow-orb -right-40 -top-40 -z-10 size-[460px] bg-saffron/15"></div>
+    <div class="container-x">
+      <nav aria-label="Breadcrumb" class="hero-in mono-label flex items-center gap-2 text-white/50">
+        <a href="/" class="hover:text-white">Home</a><Icon name="chevron_right" class="text-base" /><span class="text-white/80">{title}</span>
+      </nav>
+      <h1 class="hero-in hero-in-1 display-lg mt-6 text-white">{title}</h1>
+    </div>
+  </section>
+  <section class="py-20">
+    <div class="container-x max-w-3xl">
+      <p>[Insert {title} content]</p>
+    </div>
+  </section>
+</BaseLayout>

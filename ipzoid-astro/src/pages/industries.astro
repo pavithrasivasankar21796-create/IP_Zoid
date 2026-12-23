@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Photo from "../components/Photo.astro";
+import Icon from "../components/Icon.astro";
+import SectionHead from "../components/SectionHead.astro";
+import CheckList from "../components/CheckList.astro";
+import CTA from "../components/CTA.astro";
+import { industries } from "../data/content";
+---
+<BaseLayout title={industries.seo.title} description={industries.seo.description}>
+  <PageHero crumb={industries.hero.crumb} title={industries.hero.title} tagline={industries.hero.tagline} paras={industries.hero.paras} img="towers" imgAlt="Modern business buildings">
+    <Fragment slot="actions">
+      <a href="#industries" class="btn btn-primary">Industries <Icon name="arrow_downward" /></a>
+      <a href="/contact" class="btn btn-glass">{industries.cta.primary.label}</a>
+    </Fragment>
+  </PageHero>
+
+  <!-- Quick index -->
+  <div class="border-b border-line bg-white">
+    <div class="container-x no-scrollbar flex gap-2 overflow-x-auto py-4">
+      {industries.items.map((ind, i) => (
+        <a href={`#ind-${i + 1}`} class="subnav-link"><Icon name={ind.icon} />{ind.title}</a>
+      ))}
+    </div>
+  </div>
+
+  <section id="industries" class="bg-parchment py-24 lg:py-32">
+    <div class="container-x">
+      <SectionHead eyebrow="Industries We Serve" title="Industries" center />
+      <div class="mt-14 grid gap-5 lg:grid-cols-2">
+        {industries.items.map((ind, i) => (
+          <article id={`ind-${i + 1}`} class="reveal group card grid overflow-hidden sm:grid-cols-[0.85fr_1.15fr]" data-delay={String((i % 2) + 1)}>
+            <div class="img-frame relative min-h-[220px] !rounded-none">
+              <Photo img={ind.img} alt="" class="absolute inset-0" sizes="(min-width:1024px) 22vw, (min-width:640px) 40vw, 100vw" w={700} />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy/70 to-transparent"></div>
+              <span class="absolute bottom-4 left-4 grid size-12 place-items-center rounded-2xl bg-navy text-saffron shadow-lg"><Icon name={ind.icon} class="text-[26px]" /></span>
+              <span class="mono-label absolute right-4 top-4 rounded-full bg-white/15 px-3 py-1.5 text-white backdrop-blur">{String(i + 1).padStart(2, "0")}</span>
+            </div>
+            <div class="p-7">
+              <h3 class="text-[1.45rem]">{ind.title}</h3>
+              <p class="mt-3 text-[0.97rem]">{ind.text}</p>
+              <p class="mono-label mt-6 font-semibold text-amber">Relevant services</p>
+              <CheckList items={ind.items} class="mt-4 gap-2 text-[0.93rem]" />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA heading={industries.cta.heading} text={industries.cta.text} primary={industries.cta.primary} img="conference" />
+</BaseLayout>

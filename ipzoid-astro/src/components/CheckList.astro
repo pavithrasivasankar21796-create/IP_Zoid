@@ -1,0 +1,7 @@
+---
+interface Props { items: readonly string[]; cols?: boolean; class?: string }
+const { items, cols = false, class: cls = "" } = Astro.props;
+---
+<ul class:list={["check-list", cols && "sm:grid-cols-2 sm:gap-x-8", cls]}>
+  {items.map((i) => <li>{i}</li>)}
+</ul>
