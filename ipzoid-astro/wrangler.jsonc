@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static-assets deploy for the built Astro site.
+  // "name" must match the Worker/project name in the Cloudflare dashboard.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ip-zoid",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
